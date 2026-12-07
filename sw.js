@@ -1,8 +1,8 @@
 /* Offline support: app shell + recently viewed map tiles. Data and notes are stored by the app itself. */
-var SHELL = 'ar-shell-v1';
+var SHELL = 'ar-shell-v2';
 var TILES = 'ar-tiles-v1';
-var SHELL_FILES = ['./', 'index.html', 'app.css', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png',
-  'icons/icon-512.png', 'vendor/leaflet/leaflet.css', 'vendor/leaflet/leaflet.js'];
+var SHELL_FILES = ['./', 'index.html', 'app.css', 'app.js', 'logic.js', 'manifest.webmanifest', 'icon-192.png',
+  'icon-512.png', 'leaflet.css', 'leaflet.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(SHELL_FILES); }).then(function () { return self.skipWaiting(); }));
