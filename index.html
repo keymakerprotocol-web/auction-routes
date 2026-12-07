@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auction Routes</title>
+<meta name="theme-color" content="#0f3d2e">
+<meta name="description" content="Nio's auction property map, routes and inspections.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Sign-in -->
+  <section id="login" class="screen hidden">
+    <div class="login-card">
+      <div class="brand"><img src="icons/icon-192.png" alt=""><h1>Auction Routes</h1></div>
+      <p class="muted">Private. Signs in once on this phone.</p>
+      <label>Server address<input id="login-api" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+      <label>Passcode<input id="login-pass" type="password" autocomplete="current-password"></label>
+      <button id="login-go" class="btn primary big">Sign in</button>
+      <p id="login-msg" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <section id="main" class="screen hidden">
+    <header class="topbar">
+      <button id="btn-filters" class="chip-btn" aria-label="Filters">⚲ Filters <span id="filter-count" class="badge hidden">0</span></button>
+      <input id="search" type="search" placeholder="Search address or notes" aria-label="Search">
+      <button id="sync-pill" class="sync-pill" aria-live="polite">…</button>
+    </header>
+
+    <div id="view-map" class="view">
+      <div id="map"></div>
+      <div class="map-fabs">
+        <button id="fab-locate" class="fab" aria-label="My location">◎</button>
+        <button id="fab-select" class="fab" aria-label="Select stops for a route">＋ Route</button>
+      </div>
+      <div id="select-bar" class="select-bar hidden">
+        <span id="select-count">0 selected</span>
+        <button id="select-visible" class="btn small">All shown</button>
+        <button id="select-clear" class="btn small">Clear</button>
+        <button id="select-done" class="btn small primary">Plan route</button>
+      </div>
+      <div id="legend" class="legend"></div>
+    </div>
+
+    <div id="view-list" class="view hidden">
+      <div class="list-tools">
+        <span id="list-count" class="muted"></span>
+        <select id="list-sort" aria-label="Sort">
+          <option value="date">Auction date</option>
+          <option value="distance">Distance</option>
+          <option value="roi">ROI</option>
+          <option value="maxbid">Max bid</option>
+          <option value="county">County</option>
+        </select>
+        <button id="btn-add" class="btn small">＋ Add property</button>
+      </div>
+      <ul id="list" class="cards"></ul>
+    </div>
+
+    <div id="view-route" class="view hidden">
+      <div class="pad">
+        <h2>Route</h2>
+        <div id="route-saved"></div>
+        <div class="form-grid">
+          <label>Stops from
+            <select id="rt-source">
+              <option value="selected">Stops I picked on the map</option>
+              <option value="filtered">Everything matching my filters</option>
+              <option value="unvisited">Unvisited (with my filters)</option>
+              <option value="week">Auctions in the next 7 days</option>
+            </select>
+          </label>
+          <label>Counties <span class="muted">(optional)</span>
+            <div id="rt-counties" class="chips"></div>
+          </label>
+          <label>Start
+            <select id="rt-start"><option value="gps">Current location</option><option value="home">Home</option></select>
+          </label>
+          <label>End
+            <select id="rt-end"><option value="open">Last stop</option><option value="return">Back to start</option><option value="home">Home</option></select>
+          </label>
+          <label>Order first by
+            <select id="rt-priority"><option value="nearest">Closest to start</option><option value="roi">Highest ROI</option><option value="auction">Soonest auction</option></select>
+          </label>
+          <div class="row3">
+            <label>Max stops<input id="rt-max" type="number" min="1" max="23" value="10"></label>
+            <label>Max hours<input id="rt-hours" type="number" min="0" step="0.5" placeholder="none"></label>
+            <label>Min / stop<input id="rt-inspect" type="number" min="0" value="10"></label>
+          </div>
+        </div>
+        <button id="rt-plan" class="btn primary big">Plan the best route</button>
+        <p id="rt-msg" class="muted"></p>
+        <div id="rt-result"></div>
+      </div>
+    </div>
+
+    <div id="view-dash" class="view hidden">
+      <div class="pad" id="dash"></div>
+    </div>
+
+    <div id="view-more" class="view hidden">
+      <div class="pad" id="more"></div>
+    </div>
+
+    <nav class="tabbar">
+      <button data-view="map" class="active"><span>🗺</span>Map</button>
+      <button data-view="list"><span>☰</span>List</button>
+      <button data-view="route"><span>➜</span>Route</button>
+      <button data-view="dash"><span>★</span>Ready</button>
+      <button data-view="more"><span>⚙</span>More</button>
+    </nav>
+  </section>
+
+  <!-- Property sheet -->
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div id="sheet-body"></div>
+  </div>
+
+  <!-- Full-screen panels (filters, inspection, add) -->
+  <div id="panel" class="panel hidden" role="dialog" aria-modal="true">
+    <header class="panel-head"><button id="panel-close" class="btn small">✕</button><h2 id="panel-title"></h2><span></span></header>
+    <div id="panel-body" class="panel-body"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
