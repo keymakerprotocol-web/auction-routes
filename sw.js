@@ -1,5 +1,5 @@
 /* Offline support: app shell + recently viewed map tiles. Data and notes are stored by the app itself. */
-var SHELL = 'ar-shell-v2';
+var SHELL = 'ar-shell-v3';
 var TILES = 'ar-tiles-v1';
 var SHELL_FILES = ['./', 'index.html', 'app.css', 'app.js', 'logic.js', 'manifest.webmanifest', 'icon-192.png',
   'icon-512.png', 'leaflet.css', 'leaflet.js'];

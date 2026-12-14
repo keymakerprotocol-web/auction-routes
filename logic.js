@@ -58,7 +58,7 @@
     return {
       counties: [], cities: [], zips: [], classes: [], types: [], visited: 'all', secondVisit: false,
       dateFrom: '', dateTo: '', maxBidMin: null, maxBidMax: null, renoMax: null, roiMin: null, distanceMax: null,
-      hideRejected: true, hideCanceled: true, showPassed: false, text: ''
+      hideRejected: true, showOffMap: false, hideCanceled: true, showPassed: false, text: ''
     };
   }
 
@@ -76,6 +76,7 @@
     if (!f) return true;
     if (p.status === 'passed' && !f.showPassed) return false;
     if (p.status === 'canceled' && f.hideCanceled) return false;
+    if (p.onMap === false && !f.showOffMap) return false;
     var cls = (p.app && p.app.cls) || 'none';
     if (f.hideRejected && cls === 'rejected' && f.classes.indexOf('rejected') < 0) return false;
     if (f.counties.length && f.counties.indexOf(p.county) < 0) return false;

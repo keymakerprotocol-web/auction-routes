@@ -809,7 +809,7 @@
       f.dateFrom = $('#f-from').value; f.dateTo = $('#f-to').value;
       function n(id) { var v = $(id).value; return v === '' ? null : Number(v); }
       f.maxBidMin = n('#f-mbmin'); f.maxBidMax = n('#f-mbmax'); f.renoMax = n('#f-reno'); f.roiMin = n('#f-roi'); f.distanceMax = n('#f-dist');
-      f.secondVisit = $('#f-second').checked; f.hideRejected = $('#f-hrej').checked; f.hideCanceled = $('#f-hcan').checked; f.showPassed = $('#f-pass').checked;
+      f.secondVisit = $('#f-second').checked; f.hideRejected = $('#f-hrej').checked; f.showOffMap = $('#f-offmap').checked; f.hideCanceled = $('#f-hcan').checked; f.showPassed = $('#f-pass').checked;
       $('#f-n').textContent = '(' + visibleProps().length + ')';
     }
     body.addEventListener('click', function (e) {
