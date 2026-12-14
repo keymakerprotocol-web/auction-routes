@@ -795,6 +795,7 @@
       '<label>Within (mi)<input type="number" id="f-dist" value="' + esc(f.distanceMax == null ? '' : f.distanceMax) + '"></label></div>' +
       '<label class="toggle"><input type="checkbox" id="f-second"' + (f.secondVisit ? ' checked' : '') + ' style="width:auto;min-height:0"> Only “needs 2nd visit”</label>' +
       '<label class="toggle"><input type="checkbox" id="f-hrej"' + (f.hideRejected ? ' checked' : '') + ' style="width:auto;min-height:0"> Hide rejected</label>' +
+      '<label class="toggle"><input type="checkbox" id="f-offmap"' + (f.showOffMap ? ' checked' : '') + ' style="width:auto;min-height:0"> Show properties taken off the map (ON MAP unchecked in the sheet)</label>' +
       '<label class="toggle"><input type="checkbox" id="f-hcan"' + (f.hideCanceled ? ' checked' : '') + ' style="width:auto;min-height:0"> Hide canceled / postponed (gray)</label>' +
       '<label class="toggle"><input type="checkbox" id="f-pass"' + (f.showPassed ? ' checked' : '') + ' style="width:auto;min-height:0"> Show past auctions (PASSED)</label>' +
       '<details><summary>City (' + cities.length + ')</summary>' + chips('cities', cities) + '</details>' +
